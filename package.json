@@ -1,0 +1,19 @@
+{
+  "name": "sla-arbiter",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GenLayer Studionet oracle that settles official status and incident pages against an SLA clause by validator consensus.",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' -v && node --test tests/test_frontend_config.mjs",
+    "test:contract": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "test:web": "node --test tests/test_frontend_config.mjs",
+    "build": "node scripts/build_web.mjs",
+    "dev": "python3 -m http.server 4173 --directory web/dist"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

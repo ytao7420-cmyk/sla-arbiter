@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SLAArbiter — GenLayer status-page SLA oracle</title>
+    <meta
+      name="description"
+      content="A Studionet Intelligent Contract that lets GenLayer validators fetch an official status or incident page and settle an SLA clause by consensus. Not an SLA credit."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23071018' width='32' height='32' rx='6'/%3E%3Ccircle cx='10' cy='16' r='3' fill='%23e85d4c'/%3E%3Ccircle cx='22' cy='16' r='3' fill='%233dcf8e'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="hero">
+        <p class="eyebrow">GenLayer Studionet · chain 61999</p>
+        <h1>SLAArbiter</h1>
+        <p class="lede">
+          A status-page SLA oracle. A case freezes one official https status or incident
+          page and an SLA clause. Validators independently render that page and reach
+          Optimistic Democracy consensus on whether the text is <em>breached</em>,
+          <em>compliant</em>, or <em>unclear</em>. The contract stores that verdict —
+          it does not look up a hostname table, and a model is not asked merely to
+          explain a precomputed result.
+        </p>
+        <p class="disclaimer">
+          This is an evidence reading of public status and incident pages, not an SLA
+          credit, not measured uptime, and not a compensation decision.
+        </p>
+      </header>
+
+      <section class="status-row" aria-label="Live deployment">
+        <article>
+          <h2>Live contract</h2>
+          <p id="contract-address" class="mono">Loading…</p>
+          <p id="deploy-tx" class="meta"></p>
+        </article>
+        <article>
+          <h2>On-chain owner</h2>
+          <p id="owner-address" class="mono">Reading Studionet…</p>
+          <p id="case-count" class="meta"></p>
+        </article>
+        <article>
+          <h2>Network</h2>
+          <p class="mono">studionet · 61999</p>
+          <p class="meta"><a id="explorer-link" href="https://explorer-studio.genlayer.com" rel="noopener">Explorer</a> · RPC <span class="mono">studio.genlayer.com/api</span></p>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Settled cases</h2>
+          <p>Live read-back from the deployed contract, with the write transactions that executed the consensus path.</p>
+        </div>
+        <div id="case-list" class="cases"><p class="meta">Loading live state…</p></div>
+      </section>
+
+      <section class="architecture">
+        <div class="section-head">
+          <h2>How consensus determines the result</h2>
+          <p>
+            A qualifying contract needs meaningful GenLayer consensus to evaluate
+            unstructured official evidence and determine the on-chain result, not a
+            deterministic keyword check with optional commentary.
+          </p>
+        </div>
+        <figure class="diagram" aria-label="Architecture diagram">
+          <svg viewBox="0 0 980 260" role="img">
+            <rect class="d-box" x="20" y="70" width="170" height="120" rx="10" />
+            <text x="105" y="122" text-anchor="middle">Caller</text>
+            <text x="105" y="146" text-anchor="middle" class="d-sub">open_case / adjudicate</text>
+
+            <rect class="d-box" x="250" y="70" width="200" height="120" rx="10" />
+            <text x="350" y="114" text-anchor="middle">SLAArbiter</text>
+            <text x="350" y="138" text-anchor="middle" class="d-sub">stores only the agreed</text>
+            <text x="350" y="158" text-anchor="middle" class="d-sub">verdict and quote</text>
+
+            <rect class="d-box d-accent" x="510" y="30" width="230" height="200" rx="10" />
+            <text x="625" y="80" text-anchor="middle">Validators</text>
+            <text x="625" y="108" text-anchor="middle" class="d-sub">web.render the page</text>
+            <text x="625" y="128" text-anchor="middle" class="d-sub">exec_prompt a decision</text>
+            <text x="625" y="148" text-anchor="middle" class="d-sub">prompt_comparative</text>
+            <text x="625" y="168" text-anchor="middle" class="d-sub">verdict must match</text>
+
+            <rect class="d-box" x="790" y="70" width="170" height="120" rx="10" />
+            <text x="875" y="122" text-anchor="middle">Official source</text>
+            <text x="875" y="146" text-anchor="middle" class="d-sub">status / incident page</text>
+
+            <path class="d-arrow" d="M190 130 H250" />
+            <path class="d-arrow" d="M450 130 H510" />
+            <path class="d-arrow" d="M740 130 H790" />
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li><strong>Open.</strong> Anyone can freeze an official https status or incident URL and an SLA clause. The case is <code>OPEN</code> with an empty verdict.</li>
+          <li><strong>Adjudicate.</strong> Leader and validators each render the page, then an LLM decision is compared with <code>gl.eq_principle.prompt_comparative</code>. The verdict field must be identical.</li>
+          <li><strong>Settle.</strong> The agreed JSON is parsed only after consensus. <code>SETTLED</code> status and the verdict are written from that payload, never from a hostname or keyword table.</li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Reproduce</h2>
+        </div>
+        <pre class="code"><code>git clone https://github.com/ytao7420-cmyk/sla-arbiter.git
+cd sla-arbiter
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+npm install
+npm test
+npm run build</code></pre>
+        <p class="meta">
+          Source:
+          <a href="https://github.com/ytao7420-cmyk/sla-arbiter" rel="noopener">github.com/ytao7420-cmyk/sla-arbiter</a>
+          · Contract:
+          <code>contracts/sla_arbiter.py</code>
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          SLAArbiter is an independent builder project on GenLayer Studionet. It is not a
+          GenLayer Foundation product and does not issue SLA credits or compensation.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "project": "SLAArbiter",
+  "network": "studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "explorer": "https://explorer-studio.genlayer.com",
+  "contractAddress": "",
+  "deploymentTx": "",
+  "deployer": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+  "cases": []
+}

@@ -1,0 +1,55 @@
+{
+  "contribution_type": 41,
+  "portal": "https://portal.genlayer.foundation/submit-contribution/",
+  "ready_to_paste": {
+    "project_name": "SLAArbiter",
+    "main_tag": "Intelligent Contracts",
+    "main_tag_note": "Best available topical label. Confirm the Portal dropdown before submitting; do not invent a missing option.",
+    "intro": "Studionet oracle: validators fetch a status or incident page and settle an SLA clause by consensus. The stored verdict is that result, not a hostname table. Not an SLA credit.",
+    "description": "SLAArbiter settles status-page and incident-report evidence against a frozen SLA clause on GenLayer.\n\nA case freezes one https status or incident page and a clause. Validators render that page, decide, and agree through gl.eq_principle.prompt_comparative. The contract stores only the agreed BREACHED, COMPLIANT, or UNCLEAR verdict. It does not map hostnames to an outcome,\n\nStudionet 61999 contract 0xA9687300B3A0243670AB30E073e18546e9E72fC5. Deploy 0x7a8663247d451fcd15646fa92ef8546c5a25804d68247c000f8d050dacc655c5: FINALIZED, MAJORITY_AGREE, leader SUCCESS.\n\nLive read-back: sa-1 AWS message/12721 SETTLED BREACHED (0x5592aa50b7e130d99aa1a934850fe9cd2a8cbd7b472fd16ec52c514a9b9beec3). sa-2 GitHub status API SETTLED COMPLIANT (0xa9d3e0c91aa6e69bfb025f196247d9f1bd2f58d60fd5104d6667cb5ea38bbfd2). Both writes FINALIZED, MAJORITY_AGREE, leader SUCCESS.\n\nNot an SLA credit. Repo ytao7420-cmyk/sla-arbiter. Site https://sla-arbiter.vercel.app.",
+    "website": "https://sla-arbiter.vercel.app",
+    "github_repository": "https://github.com/ytao7420-cmyk/sla-arbiter",
+    "how_to_steps": "1. Open https://sla-arbiter.vercel.app anonymously. Confirm chain 61999 and contract 0xA9687300B3A0243670AB30E073e18546e9E72fC5.\n2. Confirm live cases sa-1 (BREACHED) and sa-2 (COMPLIANT) load from Studionet.\n3. Open the consensus write links and confirm FINALIZED / MAJORITY_AGREE.\n4. Open https://github.com/ytao7420-cmyk/sla-arbiter and read contracts/sla_arbiter.py: adjudicate uses web.render, exec_prompt, and prompt_comparative; the stored verdict comes from that agreed JSON.\n5. Reproduce tests: python3 -m unittest discover -s tests -p 'test_*.py' -v and npm test.",
+    "expected_verification_results": "The site returns HTTP 200 without a login wall, shows the live contract and both SETTLED verdicts from Studionet read-back, and the two adjudicate transactions are FINALIZED with MAJORITY_AGREE and leader SUCCESS. The contract source has no hostname or keyword matrix.",
+    "contract_explorer": "https://explorer-studio.genlayer.com/address/0xA9687300B3A0243670AB30E073e18546e9E72fC5"
+  },
+  "character_counts": {
+    "intro": {
+      "chars": 175,
+      "limit": 180,
+      "remaining": 5,
+      "within_limit": true
+    },
+    "description": {
+      "chars": 943,
+      "limit": 1000,
+      "remaining": 57,
+      "within_limit": true
+    },
+    "expected_verification_results": {
+      "chars": 268,
+      "limit": 500,
+      "remaining": 232,
+      "within_limit": true
+    }
+  },
+  "evidence": [
+    {
+      "kind": "GitHub Repository",
+      "url": "https://github.com/ytao7420-cmyk/sla-arbiter"
+    },
+    {
+      "kind": "Website",
+      "url": "https://sla-arbiter.vercel.app"
+    },
+    {
+      "kind": "Contract explorer",
+      "url": "https://explorer-studio.genlayer.com/address/0xA9687300B3A0243670AB30E073e18546e9E72fC5"
+    }
+  ],
+  "warnings": [
+    "Do not modify or resubmit Witnessboard, ReleaseProof, git-escrow-court, or licensegate.",
+    "Keep the not-an-SLA-credit disclaimer.",
+    "Confirm the GitHub repository is public on main before submitting."
+  ]
+}

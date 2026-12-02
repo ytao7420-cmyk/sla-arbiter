@@ -1,0 +1,62 @@
+{
+  "project": "SLAArbiter",
+  "network": "studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "explorer": "https://explorer-studio.genlayer.com",
+  "contractAddress": "0xA9687300B3A0243670AB30E073e18546e9E72fC5",
+  "deploymentTx": "0x7a8663247d451fcd15646fa92ef8546c5a25804d68247c000f8d050dacc655c5",
+  "deploymentStatus": {
+    "statusName": "FINALIZED",
+    "result_name": "MAJORITY_AGREE",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "leader_execution_result": "SUCCESS",
+    "votes": [
+      "AGREE",
+      "AGREE",
+      "AGREE",
+      "IDLE",
+      "IDLE"
+    ]
+  },
+  "deployer": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+  "contractSourceSha256": "7696a314ca64cc2fdb65886c734b5c5815e6fe0869de6f51c555f6ca2a9b2c70",
+  "verifiedAt": "2026-12-02 11:26:16 (Asia/Shanghai, UTC+8)",
+  "cases": [
+    {
+      "id": "sa-1",
+      "openTx": "0x33a6402b787a802f9c1841a7c4f66e4090485ecc0c55a93fac75fbd21330ff02",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0x5592aa50b7e130d99aa1a934850fe9cd2a8cbd7b472fd16ec52c514a9b9beec3",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE",
+        "AGREE"
+      ],
+      "status": "SETTLED",
+      "verdict": "BREACHED"
+    },
+    {
+      "id": "sa-2",
+      "openTx": "0x547a492cd70ad714f2ee970eaf923675f83cabbdc00e74d1601dfbfe560a7cab",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0xa9d3e0c91aa6e69bfb025f196247d9f1bd2f58d60fd5104d6667cb5ea38bbfd2",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE"
+      ],
+      "status": "SETTLED",
+      "verdict": "COMPLIANT"
+    }
+  ]
+}

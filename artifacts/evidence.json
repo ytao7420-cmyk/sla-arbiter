@@ -1,0 +1,184 @@
+{
+  "project": "SLAArbiter",
+  "verifiedAt": "2026-12-02 11:26:16 (Asia/Shanghai, UTC+8)",
+  "deployment": {
+    "project": "SLAArbiter",
+    "network": "studionet",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "explorer": "https://explorer-studio.genlayer.com",
+    "contractAddress": "0xA9687300B3A0243670AB30E073e18546e9E72fC5",
+    "deploymentTx": "0x7a8663247d451fcd15646fa92ef8546c5a25804d68247c000f8d050dacc655c5",
+    "deploymentStatus": {
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "leader_execution_result": "SUCCESS",
+      "votes": [
+        "AGREE",
+        "AGREE",
+        "AGREE",
+        "IDLE",
+        "IDLE"
+      ]
+    },
+    "deployer": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+    "contractSourceSha256": "7696a314ca64cc2fdb65886c734b5c5815e6fe0869de6f51c555f6ca2a9b2c70",
+    "verifiedAt": "2026-12-02 11:26:16 (Asia/Shanghai, UTC+8)",
+    "cases": [
+      {
+        "id": "sa-1",
+        "openTx": "0x33a6402b787a802f9c1841a7c4f66e4090485ecc0c55a93fac75fbd21330ff02",
+        "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+        "adjudicateTx": "0x5592aa50b7e130d99aa1a934850fe9cd2a8cbd7b472fd16ec52c514a9b9beec3",
+        "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "IDLE",
+          "AGREE",
+          "AGREE"
+        ],
+        "status": "SETTLED",
+        "verdict": "BREACHED"
+      },
+      {
+        "id": "sa-2",
+        "openTx": "0x547a492cd70ad714f2ee970eaf923675f83cabbdc00e74d1601dfbfe560a7cab",
+        "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+        "adjudicateTx": "0xa9d3e0c91aa6e69bfb025f196247d9f1bd2f58d60fd5104d6667cb5ea38bbfd2",
+        "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+        "votes": [
+          "AGREE",
+          "AGREE",
+          "IDLE",
+          "IDLE",
+          "AGREE"
+        ],
+        "status": "SETTLED",
+        "verdict": "COMPLIANT"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sa-1",
+      "openTx": "0x33a6402b787a802f9c1841a7c4f66e4090485ecc0c55a93fac75fbd21330ff02",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0x5592aa50b7e130d99aa1a934850fe9cd2a8cbd7b472fd16ec52c514a9b9beec3",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE",
+        "AGREE"
+      ],
+      "status": "SETTLED",
+      "verdict": "BREACHED",
+      "onChain": {
+        "id": "sa-1",
+        "status": "SETTLED",
+        "verdict": "BREACHED",
+        "rationale": "The EC2 describe APIs were impaired from 7:33 AM to at least 1:15 PM PST (~5h 42m) and EC2 launch APIs until 2:40 PM PST (~7h 7m) in US-EAST-1, a primary region, all far exceeding the 60-minute threshold. Console login was also impaired until 2:22 PM PST, confirming an unplanned impairment of core control-plane APIs well beyond the clause limit.",
+        "source_quote": "the EC2 APIs that customers use to launch new instances or to describe their current instances experienced increased error rates and latencies starting at 7:33 AM PST. By 1:15 PM PST, as congestion was improving, EC2 API error rates and latencies began to improve, except for launches of new EC2 instances, which recovered by 2:40 PM PST.",
+        "status_page_url": "https://aws.amazon.com/message/12721/",
+        "sla_clause": "Unplanned impairment of core control-plane APIs, such as EC2 launch or describe APIs or console login, lasting more than 60 minutes in a primary region is a breach of this availability clause.",
+        "consensus_principle": "The verdict field must be exactly one of BREACHED, COMPLIANT, or UNCLEAR, and must be identical between leader and validator. Quotes and rationale may differ in wording but must support the same verdict and be grounded in the fetched status or incident text. If the source cannot be read or is not a status, incident, or official service-event page, the verdict must be UNCLEAR. Do not invent quotes or operational conclusions beyond the provided text.",
+        "opener": "0xcd1dabf73cc80edee8ba664c34a5d636b6e407f9"
+      },
+      "openReceipt": {
+        "status_name": "FINALIZED",
+        "result_name": "MAJORITY_AGREE",
+        "votes": [
+          "AGREE",
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE"
+        ],
+        "leader_execution_result": "SUCCESS",
+        "finalized_line": true
+      },
+      "adjudicateReceipt": {
+        "status_name": "FINALIZED",
+        "result_name": "MAJORITY_AGREE",
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "IDLE",
+          "AGREE",
+          "AGREE"
+        ],
+        "leader_execution_result": "SUCCESS",
+        "finalized_line": true
+      }
+    },
+    {
+      "id": "sa-2",
+      "openTx": "0x547a492cd70ad714f2ee970eaf923675f83cabbdc00e74d1601dfbfe560a7cab",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0xa9d3e0c91aa6e69bfb025f196247d9f1bd2f58d60fd5104d6667cb5ea38bbfd2",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE"
+      ],
+      "status": "SETTLED",
+      "verdict": "COMPLIANT",
+      "onChain": {
+        "id": "sa-2",
+        "status": "SETTLED",
+        "verdict": "COMPLIANT",
+        "rationale": "The official status document reports the indicator as \"none\" and the description as \"All Systems Operational\", which satisfies both conditions of the SLA clause.",
+        "source_quote": "\"indicator\":\"none\",\"description\":\"All Systems Operational\"",
+        "status_page_url": "https://www.githubstatus.com/api/v2/status.json",
+        "sla_clause": "If the official live status document reports all systems operational and the status indicator is none, the service is compliant with this availability clause.",
+        "consensus_principle": "The verdict field must be exactly one of BREACHED, COMPLIANT, or UNCLEAR, and must be identical between leader and validator. Quotes and rationale may differ in wording but must support the same verdict and be grounded in the fetched status or incident text. If the source cannot be read or is not a status, incident, or official service-event page, the verdict must be UNCLEAR. Do not invent quotes or operational conclusions beyond the provided text.",
+        "opener": "0xcd1dabf73cc80edee8ba664c34a5d636b6e407f9"
+      },
+      "openReceipt": {
+        "status_name": "FINALIZED",
+        "result_name": "MAJORITY_AGREE",
+        "votes": [
+          "AGREE",
+          "AGREE",
+          "AGREE",
+          "AGREE",
+          "IDLE"
+        ],
+        "leader_execution_result": "SUCCESS",
+        "finalized_line": true
+      },
+      "adjudicateReceipt": {
+        "status_name": "FINALIZED",
+        "result_name": "MAJORITY_AGREE",
+        "votes": [
+          "AGREE",
+          "AGREE",
+          "IDLE",
+          "IDLE",
+          "AGREE"
+        ],
+        "leader_execution_result": "SUCCESS",
+        "finalized_line": true
+      }
+    }
+  ],
+  "views": {
+    "get_owner": "0xcd1dabf73cc80edee8ba664c34a5d636b6e407f9",
+    "case_count": 2,
+    "list_case_ids": [
+      "sa-1",
+      "sa-2"
+    ]
+  },
+  "explorerContract": "https://explorer-studio.genlayer.com/address/0xA9687300B3A0243670AB30E073e18546e9E72fC5",
+  "explorerDeploy": "https://explorer-studio.genlayer.com/tx/0x7a8663247d451fcd15646fa92ef8546c5a25804d68247c000f8d050dacc655c5"
+}
